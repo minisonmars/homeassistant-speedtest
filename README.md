@@ -16,6 +16,10 @@ It is a port of the core integration, so it behaves the same way, with these dif
 Entities (device "SpeedTest NG"): `sensor.speedtest_ng_download`, `_upload`, `_ping`, `_server`
 (entity IDs follow your HA naming, so check Settings > Entities).
 
+## Icon
+
+Brand images live in `custom_components/speedtest_ng/brand/` (shown by HA 2026.3 and later); editable sources are in `assets/`. The artwork is original and not affiliated with Ookla or Speedtest.net.
+
 ## Install with HACS
 
 1. HACS > three dots > Custom repositories > add this repo URL, category **Integration**.

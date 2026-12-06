@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="256" viewBox="0 0 790 256">
+<g><rect width="256" height="256" rx="56" fill="#12304A"/><path d="M54.0 142.0 A74 74 0 0 1 88.8 79.2" fill="none" stroke="#2DD4BF" stroke-width="22" stroke-linecap="butt"/><path d="M93.3 76.7 A74 74 0 0 1 162.7 76.7" fill="none" stroke="#38BDF8" stroke-width="22" stroke-linecap="butt"/><path d="M167.2 79.2 A74 74 0 0 1 202.0 142.0" fill="none" stroke="#FBBF24" stroke-width="22" stroke-linecap="butt"/><line x1="128" y1="142" x2="175.3" y2="105.1" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/><circle cx="128" cy="142" r="13" fill="#FFFFFF"/><g fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 224 V182 L112 224 V182"/>
+<path d="M176 190 A22 22 0 1 0 176 216 V204 H160"/></g></g>
+<text x="290" y="160" font-family="DejaVu Sans, Verdana, sans-serif" font-weight="700" font-size="84" fill="#F1F5F9">Speedtest</text>
+<text x="290" y="226" font-family="DejaVu Sans, Verdana, sans-serif" font-weight="700" font-size="56" fill="#2DD4BF">NG</text>
+</svg>
