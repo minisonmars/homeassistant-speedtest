@@ -10,9 +10,10 @@ It is a port of the core integration, so it behaves the same way, with these dif
 - **Manual only**: no automatic polling and no test at startup. Trigger a test with
   `homeassistant.update_entity` on any of the sensors.
 - **Jitter** is exposed as an attribute on the ping sensor.
+- A **Server** sensor shows where the test ran (e.g. `Watford, United Kingdom`), with sponsor, distance (km) and coordinates as attributes.
 - Missing values in a result keep the previous state instead of raising an error.
 
-Entities (device "SpeedTest NG"): `sensor.speedtest_ng_download`, `_upload`, `_ping`
+Entities (device "SpeedTest NG"): `sensor.speedtest_ng_download`, `_upload`, `_ping`, `_server`
 (entity IDs follow your HA naming, so check Settings > Entities).
 
 ## Install with HACS

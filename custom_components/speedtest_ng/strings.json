@@ -61,6 +61,32 @@
             "name": "Server name"
           }
         }
+      },
+      "server": {
+        "name": "Server",
+        "state_attributes": {
+          "server_sponsor": {
+            "name": "Server sponsor"
+          },
+          "distance_km": {
+            "name": "Distance (km)"
+          },
+          "latitude": {
+            "name": "Latitude"
+          },
+          "longitude": {
+            "name": "Longitude"
+          },
+          "server_country": {
+            "name": "Server country"
+          },
+          "server_id": {
+            "name": "Server ID"
+          },
+          "server_name": {
+            "name": "Server name"
+          }
+        }
       }
     }
   },

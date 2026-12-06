@@ -20,10 +20,14 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import (
     ATTR_BYTES_RECEIVED,
     ATTR_BYTES_SENT,
+    ATTR_DISTANCE,
     ATTR_JITTER,
+    ATTR_LATITUDE,
+    ATTR_LONGITUDE,
     ATTR_SERVER_COUNTRY,
     ATTR_SERVER_ID,
     ATTR_SERVER_NAME,
+    ATTR_SERVER_SPONSOR,
     ATTRIBUTION,
     DEFAULT_NAME,
     DOMAIN,
@@ -61,6 +65,14 @@ SENSOR_TYPES: tuple[SpeedtestSensorEntityDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         device_class=SensorDeviceClass.DATA_RATE,
         value=lambda value: round(value / 10**6, 2),
+    ),
+    SpeedtestSensorEntityDescription(
+        key="server",
+        translation_key="server",
+        icon="mdi:map-marker-radius",
+        value=lambda server: (
+            f"{server['name']}, {server['country']}" if server.get("name") else None
+        ),
     ),
 )
 
@@ -132,5 +144,16 @@ class SpeedtestSensor(CoordinatorEntity[SpeedTestDataCoordinator], SensorEntity)
                 self._attrs[ATTR_BYTES_SENT] = data.get(ATTR_BYTES_SENT)
             elif key == "ping":
                 self._attrs[ATTR_JITTER] = data.get(ATTR_JITTER)
+            elif key == "server":
+                self._attrs.update(
+                    {
+                        ATTR_SERVER_SPONSOR: server.get("sponsor"),
+                        ATTR_DISTANCE: (
+                            round(server["d"], 1) if server.get("d") is not None else None
+                        ),
+                        ATTR_LATITUDE: server.get("lat"),
+                        ATTR_LONGITUDE: server.get("lon"),
+                    }
+                )
 
         return self._attrs
