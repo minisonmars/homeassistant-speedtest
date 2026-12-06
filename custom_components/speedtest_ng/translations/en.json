@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Set up Speedtest NG? Tests run on demand only."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Only a single instance is allowed."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "ping": {
+        "name": "Ping",
+        "state_attributes": {
+          "server_country": {
+            "name": "Server country"
+          },
+          "server_id": {
+            "name": "Server ID"
+          },
+          "server_name": {
+            "name": "Server name"
+          },
+          "jitter": {
+            "name": "Jitter"
+          }
+        }
+      },
+      "download": {
+        "name": "Download",
+        "state_attributes": {
+          "bytes_received": {
+            "name": "Bytes received"
+          },
+          "server_country": {
+            "name": "Server country"
+          },
+          "server_id": {
+            "name": "Server ID"
+          },
+          "server_name": {
+            "name": "Server name"
+          }
+        }
+      },
+      "upload": {
+        "name": "Upload",
+        "state_attributes": {
+          "bytes_sent": {
+            "name": "Bytes sent"
+          },
+          "server_country": {
+            "name": "Server country"
+          },
+          "server_id": {
+            "name": "Server ID"
+          },
+          "server_name": {
+            "name": "Server name"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "server_not_found": {
+      "message": "Selected server is not found"
+    },
+    "update_failed": {
+      "message": "An error occurred while running the speed test"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "server_name": "Select test server"
+        },
+        "data_description": {
+          "server_name": "The Speedtest.net server to use for tests. Select auto detect to automatically choose a server."
+        }
+      }
+    }
+  }
+}

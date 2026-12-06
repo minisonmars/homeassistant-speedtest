@@ -1,1 +1,40 @@
-# homeassistant-speedtest
+# Speedtest NG for Home Assistant
+
+A custom integration that runs Speedtest.net tests using
+[`speedtest-ng`](https://github.com/marcomsousa/speedtest-ng) in place of the
+archived `speedtest-cli` used by the core `speedtestdotnet` integration.
+
+It is a port of the core integration, so it behaves the same way, with these differences:
+
+- **Own domain (`speedtest_ng`)**: runs alongside the core integration with separate entities.
+- **Manual only**: no automatic polling and no test at startup. Trigger a test with
+  `homeassistant.update_entity` on any of the sensors.
+- **Jitter** is exposed as an attribute on the ping sensor.
+- Missing values in a result keep the previous state instead of raising an error.
+
+Entities (device "SpeedTest NG"): `sensor.speedtest_ng_download`, `_upload`, `_ping`
+(entity IDs follow your HA naming, so check Settings > Entities).
+
+## Install with HACS
+
+1. HACS > three dots > Custom repositories > add this repo URL, category **Integration**.
+2. Download **Speedtest NG**, then restart Home Assistant.
+3. Settings > Devices & services > Add integration > **Speedtest NG**.
+4. Optional: Configure > pick a server instead of Auto Detect.
+
+## Run a test
+
+```yaml
+action: homeassistant.update_entity
+data:
+  entity_id:
+    - sensor.speedtest_ng_download
+    - sensor.speedtest_ng_upload
+    - sensor.speedtest_ng_ping
+```
+
+## Notes
+
+- Requires Home Assistant 2026.12.0 or later (uses `probatio` and `OptionsFlowWithReload` as in core at that version).
+- `speedtest-ng` is pinned to 3.1.0. It is a young single-maintainer fork (Apache-2.0); review before bumping.
+- Based on Home Assistant Core's `speedtestdotnet` integration (Apache-2.0).
