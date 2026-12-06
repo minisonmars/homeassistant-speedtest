@@ -1,5 +1,7 @@
 # Speedtest NG for Home Assistant
 
+[![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=minisonmars&repository=homeassistant-speedtest&category=integration)
+
 A custom integration that runs Speedtest.net tests using
 [`speedtest-ng`](https://github.com/marcomsousa/speedtest-ng) in place of the
 archived `speedtest-cli` used by the core `speedtestdotnet` integration.
@@ -22,7 +24,7 @@ Brand images live in `custom_components/speedtest_ng/brand/` (shown by HA 2026.3
 
 ## Install with HACS
 
-1. HACS > three dots > Custom repositories > add this repo URL, category **Integration**.
+1. Click the button above (or HACS > three dots > Custom repositories > add this repo URL, category **Integration**).
 2. Download **Speedtest NG**, then restart Home Assistant.
 3. Settings > Devices & services > Add integration > **Speedtest NG**.
 4. Optional: Configure > pick a server instead of Auto Detect.
